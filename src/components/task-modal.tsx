@@ -83,56 +83,62 @@ export default function TaskModal({ spaceId, task, defaultStatus, onClose, onSav
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md animate-fade-in" onClick={onClose}>
       <div
-        className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl w-full max-w-lg mx-4 p-6"
+        className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl w-full max-w-lg mx-4 p-7 shadow-2xl shadow-black/50"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between mb-5">
-          <h3 className="text-lg font-semibold">{task ? 'Edit Task' : 'New Task'}</h3>
-          <button onClick={onClose} className="text-[var(--color-text-dim)] hover:text-[var(--color-text)]">
+        <div className="flex items-center justify-between mb-6">
+          <h3 className="text-lg font-bold">{task ? 'Edit Task' : 'New Task'}</h3>
+          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-lg text-[var(--color-text-dim)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-all">
             <X size={18} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            type="text"
-            placeholder="Task title"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            required
-            className="w-full text-base"
-            autoFocus
-          />
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div>
+            <label className="text-[10px] font-semibold text-[var(--color-text-dim)] uppercase tracking-[0.15em] mb-1.5 block">Title</label>
+            <input
+              type="text"
+              placeholder="What needs to be done?"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              required
+              className="w-full text-base !rounded-xl !py-3"
+              autoFocus
+            />
+          </div>
 
-          <textarea
-            placeholder="Description (optional)"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            className="w-full min-h-[80px] resize-y"
-          />
+          <div>
+            <label className="text-[10px] font-semibold text-[var(--color-text-dim)] uppercase tracking-[0.15em] mb-1.5 block">Description</label>
+            <textarea
+              placeholder="Add details..."
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              className="w-full min-h-[80px] resize-y !rounded-xl"
+            />
+          </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="text-xs text-[var(--color-text-muted)] mb-1 block">Status</label>
-              <select value={status} onChange={(e) => setStatus(e.target.value as TaskStatus)} className="w-full">
+              <label className="text-[10px] font-semibold text-[var(--color-text-dim)] uppercase tracking-[0.15em] mb-1.5 block">Status</label>
+              <select value={status} onChange={(e) => setStatus(e.target.value as TaskStatus)} className="w-full !rounded-xl">
                 {STATUSES.map(s => (
                   <option key={s} value={s}>{STATUS_CONFIG[s].label}</option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="text-xs text-[var(--color-text-muted)] mb-1 block">Priority</label>
-              <select value={priority} onChange={(e) => setPriority(e.target.value as TaskPriority)} className="w-full">
+              <label className="text-[10px] font-semibold text-[var(--color-text-dim)] uppercase tracking-[0.15em] mb-1.5 block">Priority</label>
+              <select value={priority} onChange={(e) => setPriority(e.target.value as TaskPriority)} className="w-full !rounded-xl">
                 {PRIORITIES.map(p => (
                   <option key={p} value={p}>{PRIORITY_CONFIG[p].label}</option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="text-xs text-[var(--color-text-muted)] mb-1 block">Assignee</label>
-              <select value={assigneeId} onChange={(e) => setAssigneeId(e.target.value)} className="w-full">
+              <label className="text-[10px] font-semibold text-[var(--color-text-dim)] uppercase tracking-[0.15em] mb-1.5 block">Assignee</label>
+              <select value={assigneeId} onChange={(e) => setAssigneeId(e.target.value)} className="w-full !rounded-xl">
                 <option value="">Unassigned</option>
                 {members.map(m => (
                   <option key={m.id} value={m.id}>{m.display_name || m.email}</option>
@@ -140,40 +146,40 @@ export default function TaskModal({ spaceId, task, defaultStatus, onClose, onSav
               </select>
             </div>
             <div>
-              <label className="text-xs text-[var(--color-text-muted)] mb-1 block">Due date</label>
+              <label className="text-[10px] font-semibold text-[var(--color-text-dim)] uppercase tracking-[0.15em] mb-1.5 block">Due date</label>
               <input
                 type="date"
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="w-full"
+                className="w-full !rounded-xl"
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-between pt-2">
-            {task && (
+          <div className="flex items-center justify-between pt-3 border-t border-[var(--color-border)]">
+            {task ? (
               <button
                 type="button"
                 onClick={handleDelete}
                 className="text-sm text-[var(--color-accent)] hover:underline"
               >
-                Delete task
+                Delete
               </button>
-            )}
-            <div className="flex gap-2 ml-auto">
+            ) : <span />}
+            <div className="flex gap-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text)] rounded-lg"
+                className="px-5 py-2.5 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text)] rounded-xl transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving || !title.trim()}
-                className="px-4 py-2 text-sm bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white rounded-lg disabled:opacity-50"
+                className="px-5 py-2.5 text-sm font-semibold bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white rounded-xl disabled:opacity-50 hover:shadow-[0_0_20px_rgba(230,57,70,0.3)] transition-all"
               >
-                {saving ? 'Saving...' : task ? 'Update' : 'Create'}
+                {saving ? 'Saving...' : task ? 'Update' : 'Create task'}
               </button>
             </div>
           </div>

@@ -5,7 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import type { Idea } from '@/types/database'
 import { getInitials, timeAgo } from '@/lib/utils'
 import CommentThread from '@/components/comment-thread'
-import { Plus, X, MessageSquare } from 'lucide-react'
+import { Plus, X, MessageSquare, Sparkles } from 'lucide-react'
 
 export default function IdeasPage() {
   const [ideas, setIdeas] = useState<Idea[]>([])
@@ -67,12 +67,15 @@ export default function IdeasPage() {
   }
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Ideas</h1>
+    <div className="animate-fade-in">
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight gradient-text">Ideas</h1>
+          <p className="text-sm text-[var(--color-text-muted)] mt-1">Drop ideas, tag them, discuss. Nothing gets lost.</p>
+        </div>
         <button
           onClick={() => setShowNew(!showNew)}
-          className="flex items-center gap-2 px-3 py-1.5 text-sm bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white rounded-lg"
+          className="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white rounded-xl hover:shadow-[0_0_20px_rgba(230,57,70,0.3)] transition-all"
         >
           <Plus size={16} />
           New idea
@@ -80,75 +83,89 @@ export default function IdeasPage() {
       </div>
 
       {showNew && (
-        <form onSubmit={createIdea} className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-4 mb-6 space-y-3">
-          <input
-            type="text"
-            placeholder="Idea title"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            className="w-full"
-            autoFocus
-          />
-          <textarea
-            placeholder="Describe the idea..."
-            value={body}
-            onChange={(e) => setBody(e.target.value)}
-            className="w-full min-h-[80px] resize-y"
-          />
-          <input
-            type="text"
-            placeholder="Tags (comma separated)"
-            value={tags}
-            onChange={(e) => setTags(e.target.value)}
-            className="w-full"
-          />
-          <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setShowNew(false)} className="px-3 py-1.5 text-sm text-[var(--color-text-muted)]">
+        <form onSubmit={createIdea} className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6 mb-8 space-y-4 animate-fade-in shadow-lg shadow-black/20">
+          <div>
+            <label className="text-[10px] font-semibold text-[var(--color-text-dim)] uppercase tracking-[0.15em] mb-1.5 block">Title</label>
+            <input
+              type="text"
+              placeholder="What's the idea?"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="w-full !rounded-xl !py-3"
+              autoFocus
+            />
+          </div>
+          <div>
+            <label className="text-[10px] font-semibold text-[var(--color-text-dim)] uppercase tracking-[0.15em] mb-1.5 block">Details</label>
+            <textarea
+              placeholder="Flesh it out..."
+              value={body}
+              onChange={(e) => setBody(e.target.value)}
+              className="w-full min-h-[100px] resize-y !rounded-xl"
+            />
+          </div>
+          <div>
+            <label className="text-[10px] font-semibold text-[var(--color-text-dim)] uppercase tracking-[0.15em] mb-1.5 block">Tags</label>
+            <input
+              type="text"
+              placeholder="marketing, product, revenue (comma separated)"
+              value={tags}
+              onChange={(e) => setTags(e.target.value)}
+              className="w-full !rounded-xl"
+            />
+          </div>
+          <div className="flex justify-end gap-3 pt-2">
+            <button type="button" onClick={() => setShowNew(false)} className="px-4 py-2 text-sm text-[var(--color-text-muted)] rounded-xl">
               Cancel
             </button>
-            <button type="submit" className="px-3 py-1.5 text-sm bg-[var(--color-accent)] text-white rounded-lg">
+            <button type="submit" disabled={!title.trim()} className="px-5 py-2 text-sm font-semibold bg-[var(--color-accent)] text-white rounded-xl disabled:opacity-50 hover:shadow-[0_0_20px_rgba(230,57,70,0.3)] transition-all">
               Save idea
             </button>
           </div>
         </form>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {ideas.map(idea => (
-          <div key={idea.id} className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-4">
-            <div className="flex items-start justify-between mb-2">
-              <h3 className="text-sm font-semibold">{idea.title}</h3>
-              <button onClick={() => deleteIdea(idea.id)} className="text-[var(--color-text-dim)] hover:text-[var(--color-accent)]">
+          <div key={idea.id} className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5 card-hover group">
+            <div className="flex items-start justify-between mb-3">
+              <h3 className="text-sm font-bold group-hover:text-white transition-colors">{idea.title}</h3>
+              <button onClick={() => deleteIdea(idea.id)} className="opacity-0 group-hover:opacity-100 text-[var(--color-text-dim)] hover:text-[var(--color-accent)] transition-all">
                 <X size={14} />
               </button>
             </div>
 
             {idea.body && (
-              <p className="text-sm text-[var(--color-text-muted)] mb-3 whitespace-pre-wrap">{idea.body}</p>
+              <p className="text-sm text-[var(--color-text-muted)] mb-3 whitespace-pre-wrap line-clamp-4">{idea.body}</p>
             )}
 
             {idea.tags && idea.tags.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 mb-3">
+              <div className="flex flex-wrap gap-1.5 mb-4">
                 {idea.tags.map(tag => (
-                  <span key={tag} className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--color-accent-dim)] text-[var(--color-accent)]">
+                  <span key={tag} className="text-[10px] font-medium px-2.5 py-1 rounded-full bg-[var(--color-accent-dim)] text-[var(--color-accent)] border border-[rgba(230,57,70,0.15)]">
                     {tag}
                   </span>
                 ))}
               </div>
             )}
 
-            <div className="flex items-center justify-between text-xs text-[var(--color-text-dim)]">
-              <span>{idea.author?.display_name || idea.author?.email} &middot; {timeAgo(idea.created_at)}</span>
+            <div className="flex items-center justify-between text-xs text-[var(--color-text-dim)] pt-3 border-t border-[var(--color-border)]">
+              <div className="flex items-center gap-2">
+                <div className="w-5 h-5 rounded-full bg-[var(--color-accent-dim)] text-[var(--color-accent)] flex items-center justify-center text-[9px] font-bold">
+                  {getInitials(idea.author?.display_name || null, idea.author?.email || '?')}
+                </div>
+                <span>{timeAgo(idea.created_at)}</span>
+              </div>
               <button
                 onClick={() => setExpandedId(expandedId === idea.id ? null : idea.id)}
-                className="flex items-center gap-1 hover:text-[var(--color-text-muted)]"
+                className="flex items-center gap-1 hover:text-[var(--color-text-muted)] transition-colors"
               >
                 <MessageSquare size={12} />
               </button>
             </div>
 
             {expandedId === idea.id && (
-              <div className="mt-4 pt-4 border-t border-[var(--color-border)]">
+              <div className="mt-4 pt-4 border-t border-[var(--color-border)] animate-fade-in">
                 <CommentThread ideaId={idea.id} />
               </div>
             )}
@@ -157,8 +174,9 @@ export default function IdeasPage() {
       </div>
 
       {ideas.length === 0 && !showNew && (
-        <div className="text-center text-[var(--color-text-dim)] py-16">
-          No ideas yet. Drop your first one.
+        <div className="text-center py-20">
+          <Sparkles size={32} className="text-[var(--color-text-dim)] mx-auto mb-3" />
+          <p className="text-[var(--color-text-muted)] text-sm">No ideas yet. Drop your first one.</p>
         </div>
       )}
     </div>

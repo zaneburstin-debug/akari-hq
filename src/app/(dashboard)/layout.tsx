@@ -10,7 +10,7 @@ export default function DashboardLayout({
   return (
     <div className="flex min-h-screen">
       <Sidebar />
-      <main className="flex-1 ml-60 p-8">
+      <main className="flex-1 ml-64 p-10">
         {children}
       </main>
     </div>
