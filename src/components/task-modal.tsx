@@ -5,6 +5,8 @@ import { createClient } from '@/lib/supabase/client'
 import type { Task, TaskStatus, TaskPriority, Profile } from '@/types/database'
 import { STATUSES, PRIORITIES, STATUS_CONFIG, PRIORITY_CONFIG } from '@/lib/utils'
 import { X } from 'lucide-react'
+import Attachments from './attachments'
+import CommentThread from './comment-thread'
 
 interface TaskModalProps {
   spaceId: string
@@ -85,7 +87,7 @@ export default function TaskModal({ spaceId, task, defaultStatus, onClose, onSav
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md animate-fade-in" onClick={onClose}>
       <div
-        className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl w-full max-w-lg mx-4 p-7 shadow-2xl shadow-black/50"
+        className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl w-full max-w-2xl mx-4 p-7 shadow-2xl shadow-black/50 max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-6">
@@ -155,6 +157,17 @@ export default function TaskModal({ spaceId, task, defaultStatus, onClose, onSav
               />
             </div>
           </div>
+
+          {task && (
+            <>
+              <div className="pt-4 border-t border-[var(--color-border)]">
+                <Attachments taskId={task.id} />
+              </div>
+              <div className="pt-4 border-t border-[var(--color-border)]">
+                <CommentThread taskId={task.id} />
+              </div>
+            </>
+          )}
 
           <div className="flex items-center justify-between pt-3 border-t border-[var(--color-border)]">
             {task ? (

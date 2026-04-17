@@ -12,10 +12,12 @@ import {
   Plus,
   LogOut,
   Zap,
+  Network,
+  Settings,
 } from 'lucide-react'
 import { cn, getInitials } from '@/lib/utils'
 
-export default function Sidebar() {
+export default function Sidebar({ onOpenPalette }: { onOpenPalette?: () => void } = {}) {
   const pathname = usePathname()
   const [spaces, setSpaces] = useState<Space[]>([])
   const [showNewSpace, setShowNewSpace] = useState(false)
@@ -76,7 +78,9 @@ export default function Sidebar() {
   const navItems = [
     { href: '/', icon: LayoutDashboard, label: 'Dashboard' },
     { href: '/ideas', icon: Lightbulb, label: 'Ideas' },
+    { href: '/graph', icon: Network, label: 'Idea Graph' },
     { href: '/daily', icon: Zap, label: 'Daily Focus' },
+    { href: '/settings', icon: Settings, label: 'Profile' },
   ]
 
   return (

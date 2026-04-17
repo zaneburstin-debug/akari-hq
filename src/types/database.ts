@@ -6,6 +6,38 @@ export interface Profile {
   email: string
   display_name: string | null
   avatar_url: string | null
+  role: string | null
+  strengths: string[]
+  created_at: string
+}
+
+export type AttachmentKind = 'link' | 'file' | 'google_doc' | 'notion' | 'figma' | 'youtube'
+
+export interface Attachment {
+  id: string
+  task_id: string | null
+  idea_id: string | null
+  space_id: string | null
+  title: string
+  url: string
+  kind: AttachmentKind
+  file_path: string | null
+  mime_type: string | null
+  size_bytes: number | null
+  uploaded_by: string
+  created_at: string
+  uploader?: Profile
+}
+
+export type IdeaRelationship = 'related' | 'supports' | 'conflicts' | 'blocks' | 'enables'
+
+export interface IdeaConnection {
+  id: string
+  source_idea_id: string
+  target_idea_id: string
+  relationship: IdeaRelationship
+  note: string | null
+  created_by: string
   created_at: string
 }
 

@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import type { Idea } from '@/types/database'
 import { getInitials, timeAgo } from '@/lib/utils'
 import CommentThread from '@/components/comment-thread'
+import Attachments from '@/components/attachments'
 import { Plus, X, MessageSquare, Sparkles } from 'lucide-react'
 
 export default function IdeasPage() {
@@ -165,8 +166,11 @@ export default function IdeasPage() {
             </div>
 
             {expandedId === idea.id && (
-              <div className="mt-4 pt-4 border-t border-[var(--color-border)] animate-fade-in">
-                <CommentThread ideaId={idea.id} />
+              <div className="mt-4 pt-4 border-t border-[var(--color-border)] animate-fade-in space-y-4">
+                <Attachments ideaId={idea.id} />
+                <div className="pt-3 border-t border-[var(--color-border)]">
+                  <CommentThread ideaId={idea.id} />
+                </div>
               </div>
             )}
           </div>
